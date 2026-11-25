@@ -1,0 +1,50 @@
+{
+    "base_value_mw": 32183.46484375,
+    "top_5_features_mean_abs_shap_mw": {
+        "lag_24": 3530.27294921875,
+        "lag_168": 878.778564453125,
+        "dayofweek": 680.1229858398438,
+        "hour": 293.48443603515625,
+        "dayofyear": 249.03695678710938
+    },
+    "group_importance": [
+        {
+            "Feature Group": "Load History (Lag & Rolling)",
+            "Number of Features": 6,
+            "Mean |SHAP| (MW)": 4954.63232421875,
+            "Relative Importance (%)": 69.94841766357422,
+            "Mean by Feature (MW)": 825.7720336914062
+        },
+        {
+            "Feature Group": "Calendar",
+            "Number of Features": 11,
+            "Mean |SHAP| (MW)": 1627.6702880859375,
+            "Relative Importance (%)": 22.979093551635742,
+            "Mean by Feature (MW)": 147.97003173828125
+        },
+        {
+            "Feature Group": "Time Features",
+            "Number of Features": 3,
+            "Mean |SHAP| (MW)": 500.96319580078125,
+            "Relative Importance (%)": 7.072488784790039,
+            "Mean by Feature (MW)": 166.98773193359375
+        }
+    ],
+    "extreme_load_errors": {
+        "All hours": {
+            "Hours": 5137,
+            "Mean Error (MW)": 79.4,
+            "RMSE (MW)": 2737.4
+        },
+        "Highest 5% load": {
+            "Hours": 257,
+            "Mean Error (MW)": -3027.7,
+            "RMSE (MW)": 4636.3
+        },
+        "Lowest 5% load": {
+            "Hours": 257,
+            "Mean Error (MW)": 1052.9,
+            "RMSE (MW)": 1740.2
+        }
+    }
+}

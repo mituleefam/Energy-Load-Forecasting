@@ -1,15 +1,25 @@
 [project]
 name = "energy-load-forecasting"
 version = "0.1.0"
-description = "Add your description here"
+description = "Day-ahead hourly electricity load forecasting on PJM East with tree-based models, Optuna and SHAP"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "holidays>=0.105",
+    "lightgbm>=4.7.0",
     "matplotlib>=3.11.2",
+    "numpy>=2.5.3",
+    "optuna>=5.0.0",
     "pandas>=3.0.6",
+    "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "seaborn>=0.13.2",
     "shap>=0.52.0",
     "statsmodels>=0.15.0",
+    "xgboost>=3.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
 ]

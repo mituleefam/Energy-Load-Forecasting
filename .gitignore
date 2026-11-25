@@ -1,4 +1,11 @@
-data/
+# Raw and processed data (see data/README.md for how to get it)
+data/*
+!data/README.md
+
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
 
 # Personal files
 my_notes.md
