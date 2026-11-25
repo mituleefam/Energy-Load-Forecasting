@@ -37,15 +37,19 @@ Hyperparameters are tuned with a 3-fold expanding-window CV (validation years 20
 | LightGBM | 2382.89 | 1793.13 | 5.78 | 0.8418 |
 | Gradient Boosting | 2389.40 | 1798.49 | 5.80 | 0.8410 |
 | Decision Tree | 2542.69 | 1866.75 | 5.98 | 0.8199 |
+| Naive `lag_24` (same hour, previous day) | 2969.18 | 2164.97 | 6.98 | 0.7544 |
+| Naive `lag_168` (same hour, previous week) | 4701.41 | 3446.49 | 10.92 | 0.3843 |
 
 **Final result on test (2018)** – [notebook 03](notebooks/03_optuna_cv.ipynb)
 
 | Model | RMSE (MW) | MAE (MW) | MAPE (%) | R² |
 |---|---:|---:|---:|---:|
+| Naive `lag_168` | 4947.85 | 3621.49 | 11.11 | 0.3791 |
+| Naive `lag_24` | 3397.10 | 2530.47 | 7.90 | 0.7073 |
 | XGBoost, baseline parameters | 2745.44 | 2053.62 | 6.34 | 0.8088 |
-| XGBoost, Optuna + early stopping | 2737.37 | 2044.59 | 6.34 | 0.8099 |
+| **XGBoost, Optuna + early stopping** | **2737.37** | **2044.59** | **6.34** | **0.8099** |
 
-Tuning only lowers RMSE by 0.29%, so better features are likely to matter more than further tuning.
+The tuned model lowers RMSE by 19.4% compared with the best naive baseline (`lag_24`). Tuning itself only lowers RMSE by 0.29%, so better features are likely to matter more than further tuning.
 
 **What drives the predictions** – [notebook 04](notebooks/04_shap_explainability.ipynb)
 
@@ -62,7 +66,7 @@ Tuning only lowers RMSE by 0.29%, so better features are likely to matter more t
 ├── models/                            # tuned XGBoost model and parameters
 ├── notebooks/
 │   ├── 01_eda_and_fe.ipynb            # cleaning, EDA, feature engineering
-│   ├── 02_tree_models_benchmark.ipynb # comparison of 5 tree-based models
+│   ├── 02_tree_models_benchmark.ipynb # naive baselines vs 5 tree-based models
 │   ├── 03_optuna_cv.ipynb             # time series CV, tuning, test evaluation
 │   └── 04_shap_explainability.ipynb   # SHAP analysis
 ├── reports/                           # SHAP results and figures
@@ -92,3 +96,8 @@ Notebook 03 takes roughly 3–10 minutes depending on the machine. It can be ski
 - The test set covers January to early August only, not a full year.
 - Only XGBoost was tuned.
 - Some features overlap (raw time features and their sin/cos versions); an ablation test has not been done.
+
+## Acknowledgements
+
+- This project is based on the Module 3 project (retail sales forecasting) of the AIO 2026 course. The no-leakage lag rule, the set of five tree-based models and their baseline parameters, the time-based cross-validation and the structure of the SHAP analysis were adapted from it to hourly electricity load.
+- Data: [Hourly Energy Consumption](https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption) on Kaggle.
